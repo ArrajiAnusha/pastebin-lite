@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Paste</title>
+</head>
+<body>
+  <pre id="paste"></pre>
+  <script>
+    const id = location.pathname.split("/").pop();
+    fetch(`/api/pastes/${id}`)
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => paste.textContent = data.content)
+      .catch(() => paste.textContent = "Paste not found or expired");
+  </script>
+</body>
+</html>

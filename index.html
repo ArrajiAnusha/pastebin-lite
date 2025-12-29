@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pastebin Lite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2 id="a1">Create Paste</h2>
+  <textarea id="content" placeholder="Enter text"></textarea><br>
+  <input type="number" id="ttl" placeholder="TTL seconds">
+  <input type="number" id="views" placeholder="Max views">
+  <button onclick="createPaste()">Create</button>
+  <p id="result"></p>
+
+  <script>
+    async function createPaste() {
+      const res = await fetch("/api/pastes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: content.value,
+          ttl_seconds: ttl.value || null,
+          max_views: views.value || null
+        })
+      });
+      const data = await res.json();
+      result.innerHTML = `<a href="${data.url}" target="_blank">${data.url}</a>`;
+    }
+  </script>
+</body>
+</html>

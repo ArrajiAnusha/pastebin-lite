@@ -1,0 +1,9 @@
+body {
+  font-family: Arial;
+  padding: 40px;
+  background-color: rgb(192, 163, 220);
+}
+textarea {
+  width: 400px;
+  height: 150px;
+}
